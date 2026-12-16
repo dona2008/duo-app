@@ -1,7 +1,7 @@
 {
-  "name": "Dúo — Juego de Parejas",
+  "name": "Dúo - Juego de Parejas",
   "short_name": "Dúo",
-  "description": "Cartas, charlas profundas, verdades y retos personalizados para jugar de a dos.",
+  "description": "Cartas, charlas profundas, verdad o reto y conexión",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
@@ -9,9 +9,15 @@
   "theme_color": "#121215",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23121215'/%3E%3Ccircle cx='215' cy='256' r='105' fill='%23F4A9C1'/%3E%3Ccircle cx='297' cy='256' r='105' fill='%23C3B1E1' fill-opacity='0.88'/%3E%3C/svg%3E",
+      "src": "duo_icon_192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "duo_icon_512x512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
