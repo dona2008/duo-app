@@ -1,0 +1,639 @@
+:root {
+  --bg-base: #121215;
+  --bg-surface: #1C1C21;
+  --bg-surface-2: #26262D;
+  --text-light: #F4F4F6;
+  --text-muted: #9E9EA9;
+  --card-cream: #FAF7F2;
+  --card-ink: #18181B;
+  --accent-cat: #F4A9C1;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-light);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.4;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.view {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  gap: 18px;
+}
+
+.view.active {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Botones y controles base */
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--text-light);
+  color: var(--bg-base);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-2);
+  color: var(--text-light);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-ghost {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-light);
+  border: 1px solid var(--border-subtle);
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Pantalla 1: Setup Jugadores */
+.setup-header {
+  text-align: center;
+  padding-top: 12px;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #F4A9C1;
+  margin-bottom: 12px;
+}
+
+.setup-header h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.setup-header p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.player-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.player-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.text-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: #C3B1E1;
+}
+
+.gender-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gender-btn {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--bg-base);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+}
+
+.gender-btn.active {
+  background: #C3B1E1;
+  color: #16141C;
+  border-color: #C3B1E1;
+  font-weight: 700;
+}
+
+/* Top Bar común */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.players-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.center-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.pill-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--accent-cat);
+  color: #18181B;
+}
+
+.counter-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Pantalla 2: Categorías */
+.section-intro h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.section-intro p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.categories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cat-card {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.cat-card-info h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.cat-card-info p {
+  font-size: 0.86rem;
+  opacity: 0.88;
+  line-height: 1.35;
+}
+
+.cat-arrow {
+  font-size: 1.3rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+/* Carta estilo borde grueso + fondo crema claro */
+.card-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.play-card {
+  width: 100%;
+  min-height: 360px;
+  background: var(--card-cream);
+  color: var(--card-ink);
+  border: 7px solid var(--accent-cat);
+  border-radius: 28px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  touch-action: pan-y;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-mini-tag {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-cat);
+  color: #18181B;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.card-mini-player {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #52525B;
+}
+
+.card-main-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.38;
+  text-align: center;
+  color: var(--card-ink);
+  margin: auto 0;
+  word-wrap: break-word;
+}
+
+.card-footer-mark {
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  opacity: 0.35;
+}
+
+.deck-actions,
+.tod-resolve-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+}
+
+/* Cronómetro integrado en la carta */
+.timer-box {
+  background: rgba(24, 24, 27, 0.07);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-digits {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-ink);
+}
+
+.timer-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.timer-btn {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.timer-btn.start {
+  background: var(--card-ink);
+  color: var(--card-cream);
+}
+
+.timer-btn.reset {
+  background: rgba(24, 24, 27, 0.12);
+  color: var(--card-ink);
+}
+
+/* Verdad o Reto */
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.score-player {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.72;
+}
+
+.score-player.active-turn {
+  opacity: 1;
+  border-color: var(--accent-cat);
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.score-num {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-base);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-cat);
+  border-radius: var(--radius-pill);
+  transition: width 0.25s ease;
+}
+
+.tod-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.turn-banner {
+  text-align: center;
+  padding-top: 12px;
+}
+
+.turn-banner h2 {
+  font-size: 1.85rem;
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.tod-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: auto 0;
+}
+
+.choice-card {
+  width: 100%;
+  padding: 26px 20px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.choice-card.truth {
+  background: var(--card-cream);
+  color: var(--card-ink);
+  border: 5px solid var(--accent-cat);
+}
+
+.choice-card.dare {
+  background: var(--accent-cat);
+  color: #18181B;
+}
+
+.choice-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.choice-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+/* Pantalla Victoria */
+.winner-box {
+  margin: auto 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.winner-box h1 {
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.winner-box p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.winner-stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.stat-pill {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-base);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.winner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Modal Selector de Modo */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 448px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  padding: 22px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-sheet h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.modal-sheet p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.mode-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  color: var(--text-light);
+  border: 1.5px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mode-option-btn.highlight {
+  border-color: var(--accent-cat);
+}
+
+.mode-option-btn strong {
+  font-size: 1rem;
+}
+
+.mode-option-btn span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
