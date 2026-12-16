@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121215" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dúo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- PANTALLA 1: JUGADORES -->
+    <section id="view-setup" class="view active">
+      <header class="setup-header">
+        <div class="brand-badge">DÚO</div>
+        <h1>¿Quiénes juegan hoy?</h1>
+        <p>Cargá sus nombres para personalizar las cartas y los retos.</p>
+      </header>
+
+      <form id="players-form" class="setup-form" autocomplete="off">
+        <div class="player-card">
+          <div class="player-card-top">
+            <span class="player-tag">Jugador 1</span>
+          </div>
+          <input
+            type="text"
+            id="p1-name"
+            class="text-input"
+            placeholder="Nombre (ej. Belu)"
+            maxlength="20"
+            required
+          />
+          <div class="gender-group" data-player="1">
+            <button type="button" class="gender-btn active" data-gender="f">Mujer</button>
+            <button type="button" class="gender-btn" data-gender="m">Hombre</button>
+            <button type="button" class="gender-btn" data-gender="x">Otro</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-card-top">
+            <span class="player-tag">Jugador 2</span>
+          </div>
+          <input
+            type="text"
+            id="p2-name"
+            class="text-input"
+            placeholder="Nombre (ej. Dona)"
+            maxlength="20"
+            required
+          />
+          <div class="gender-group" data-player="2">
+            <button type="button" class="gender-btn" data-gender="f">Mujer</button>
+            <button type="button" class="gender-btn active" data-gender="m">Hombre</button>
+            <button type="button" class="gender-btn" data-gender="x">Otro</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Jugar</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: CATEGORÍAS -->
+    <section id="view-categories" class="view">
+      <header class="top-bar">
+        <div>
+          <span class="eyebrow">En partida</span>
+          <h2 id="players-summary" class="players-title">Jugador 1 &amp; Jugador 2</h2>
+        </div>
+        <button type="button" id="btn-edit-players" class="icon-btn" aria-label="Editar jugadores">
+          ✎
+        </button>
+      </header>
+
+      <div class="section-intro">
+        <h3>Elegí una categoría</h3>
+        <p>Cada mazo tiene 100 cartas y su propio modo Verdad o Reto.</p>
+      </div>
+
+      <div id="categories-list" class="categories-grid"></div>
+    </section>
+
+    <!-- PANTALLA 3A: MODO DESLIZAR CARTAS -->
+    <section id="view-deck" class="view">
+      <header class="top-bar">
+        <button type="button" id="btn-deck-back" class="icon-btn" aria-label="Volver">←</button>
+        <div class="center-header">
+          <span id="deck-category-label" class="pill-tag">Categoría</span>
+          <span id="deck-counter" class="counter-text">1 / 100</span>
+        </div>
+        <button type="button" id="btn-deck-shuffle" class="icon-btn" aria-label="Mezclar">↻</button>
+      </header>
+
+      <div class="card-stage">
+        <div id="swipe-card" class="play-card">
+          <div class="card-top-meta">
+            <span id="card-badge" class="card-mini-tag">Carta</span>
+          </div>
+          <p id="card-text" class="card-main-text">Cargando carta...</p>
+
+          <!-- Cronómetro opcional cuando la carta tiene tiempo -->
+          <div id="deck-timer-box" class="timer-box hidden">
+            <div id="deck-timer-display" class="timer-digits">00:15</div>
+            <div class="timer-controls">
+              <button type="button" id="deck-timer-toggle" class="timer-btn start">Iniciar</button>
+              <button type="button" id="deck-timer-reset" class="timer-btn reset">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="card-footer-mark">DÚO</div>
+        </div>
+      </div>
+
+      <div class="deck-actions">
+        <button type="button" id="btn-prev-card" class="btn-secondary">Anterior</button>
+        <button type="button" id="btn-next-card" class="btn-primary">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3B: MODO VERDAD O RETO (CARRERA A 25) -->
+    <section id="view-tod" class="view">
+      <header class="top-bar">
+        <button type="button" id="btn-tod-back" class="icon-btn" aria-label="Salir">←</button>
+        <div class="center-header">
+          <span id="tod-category-label" class="pill-tag">Verdad o Reto</span>
+          <span class="counter-text">Meta: 25 puntos</span>
+        </div>
+        <button type="button" id="btn-tod-reset" class="icon-btn" aria-label="Reiniciar puntos">↺</button>
+      </header>
+
+      <!-- Marcador dual -->
+      <div class="scoreboard">
+        <div id="score-box-1" class="score-player active-turn">
+          <div class="score-row">
+            <span id="score-name-1" class="score-name">J1</span>
+            <span id="score-val-1" class="score-num">0/25</span>
+          </div>
+          <div class="progress-track">
+            <div id="score-bar-1" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="score-box-2" class="score-player">
+          <div class="score-row">
+            <span id="score-name-2" class="score-name">J2</span>
+            <span id="score-val-2" class="score-num">0/25</span>
+          </div>
+          <div class="progress-track">
+            <div id="score-bar-2" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 1: Elegir Verdad o Reto -->
+      <div id="tod-choice-panel" class="tod-panel">
+        <div class="turn-banner">
+          <span class="eyebrow">Turno de</span>
+          <h2 id="tod-turn-name">Jugador</h2>
+        </div>
+
+        <div class="tod-buttons">
+          <button type="button" id="btn-choose-truth" class="choice-card truth">
+            <span class="choice-title">VERDAD</span>
+            <span class="choice-sub">Responder sin filtro</span>
+          </button>
+          <button type="button" id="btn-choose-dare" class="choice-card dare">
+            <span class="choice-title">RETO</span>
+            <span class="choice-sub">Cumplir la acción</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Mostrar Consigna -->
+      <div id="tod-prompt-panel" class="tod-panel hidden">
+        <div id="tod-card" class="play-card">
+          <div class="card-top-meta">
+            <span id="tod-type-badge" class="card-mini-tag">VERDAD</span>
+            <span id="tod-player-badge" class="card-mini-player">Turno</span>
+          </div>
+          <p id="tod-prompt-text" class="card-main-text">Consigna...</p>
+
+          <div id="tod-timer-box" class="timer-box hidden">
+            <div id="tod-timer-display" class="timer-digits">00:15</div>
+            <div class="timer-controls">
+              <button type="button" id="tod-timer-toggle" class="timer-btn start">Iniciar</button>
+              <button type="button" id="tod-timer-reset" class="timer-btn reset">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="card-footer-mark">DÚO</div>
+        </div>
+
+        <div class="tod-resolve-actions">
+          <button type="button" id="btn-tod-skip" class="btn-secondary">Pasar (0)</button>
+          <button type="button" id="btn-tod-complete" class="btn-primary">Completado (+1)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: VICTORIA -->
+    <section id="view-winner" class="view">
+      <div class="winner-box">
+        <span class="brand-badge">¡PARTIDA GANADA!</span>
+        <h1 id="winner-title">¡Ganó Jugador!</h1>
+        <p id="winner-subtitle">Completó las 25 acciones de la categoría.</p>
+        <div class="winner-stats">
+          <div class="stat-pill"><span id="final-p1">J1: 25</span></div>
+          <div class="stat-pill"><span id="final-p2">J2: 18</span></div>
+        </div>
+        <div class="winner-actions">
+          <button type="button" id="btn-play-again" class="btn-primary">Jugar de nuevo</button>
+          <button type="button" id="btn-winner-categories" class="btn-secondary">Elegir otra categoría</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: SELECCIÓN DE MODO AL TOCAR CATEGORÍA -->
+    <div id="mode-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div id="modal-cat-pill" class="pill-tag">Categoría</div>
+        <h3 id="modal-cat-title">Nombre Categoría</h3>
+        <p id="modal-cat-desc">Descripción de la categoría.</p>
+
+        <div class="modal-options">
+          <button type="button" id="btn-start-deck" class="mode-option-btn">
+            <strong>Deslizar cartas (100)</strong>
+            <span>Pasá cartas a tu ritmo, sin puntos ni apuro.</span>
+          </button>
+
+          <button type="button" id="btn-start-tod" class="mode-option-btn highlight">
+            <strong>Verdad o Reto (Meta 25)</strong>
+            <span>Por turnos, con puntos y cronómetro integrado.</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-close-modal" class="btn-ghost">Cancelar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
